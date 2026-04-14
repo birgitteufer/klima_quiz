@@ -226,7 +226,14 @@
     <div class="logo-text">Klima-Potenzial-Check</div>
   </div>
 
-  <div id="quiz-view">
+  <div id="intro-view">
+    <p style="font-size:16px; color:var(--text); line-height:1.7; margin-bottom:2rem;">Beantworte ein paar kurze Fragen und finde heraus, welche klimafreundlichen Schritte zu <strong>deinem</strong> Alltag passen.</p>
+    <div style="display:flex; justify-content:flex-end;">
+      <button class="btn-next active" onclick="startQuiz()">Los geht's →</button>
+    </div>
+  </div>
+
+  <div id="quiz-view" style="display:none;">
     <div class="progress-bar"><div class="progress-fill" id="progress" style="width:0%"></div></div>
     <div class="step-label" id="step-label">Frage 1 von 6</div>
     <div class="area-tag" id="area-tag"></div>
@@ -481,18 +488,25 @@ function showResult() {
       <button class="btn-share" onclick="shareResult()">↗ Ergebnis teilen</button>
       <button class="btn-reset" onclick="resetQuiz()">↩ Quiz neu starten</button>
     </div>
+    <p style="text-align:center; font-size:13px; color:var(--text-muted); margin-top:1.25rem;">💡 Tipp: Speichere dir einen Screenshot mit deinem Ergebnis ab :-)</p>
   `;
   rv.innerHTML = html;
 }
 
-function resetQuiz() {
-  current = 0; answers = []; selected = null;
+function startQuiz() {
+  document.getElementById('intro-view').style.display = 'none';
   document.getElementById('quiz-view').style.display = 'block';
-  document.getElementById('result-view').style.display = 'none';
   render();
 }
 
+function resetQuiz() {
+  current = 0; answers = []; selected = null;
+  document.getElementById('intro-view').style.display = 'block';
+  document.getElementById('quiz-view').style.display = 'none';
+  document.getElementById('result-view').style.display = 'none';
+}
 render();
 </script>
 </body>
 </html>
+
